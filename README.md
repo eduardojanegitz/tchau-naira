@@ -44,6 +44,29 @@ Tudo que é texto ou brincadeira mora em `src/config/`:
 | `ultraSecreto.ts` | Arquivos confidenciais |
 | `vinheta.ts` | Mensagens da vinheta de entrada |
 
+## Publicando notícias reais (sem banco de dados)
+
+As notícias de verdade ficam em `src/config/noticias.json`. Para publicar:
+
+1. Abra **`/redacao`** no site (ex.: `https://seu-site.vercel.app/redacao`).
+2. Escreva a notícia: a prévia mostra como ela vai aparecer. Clique em **Adicionar à edição**.
+3. Clique em **Copiar arquivo** e depois em **Abrir no GitHub**. No editor, apague tudo, cole e faça o commit.
+4. A Vercel republica o site em cerca de um minuto.
+
+A notícia real mais recente (ou a marcada como manchete principal) abre a Primeira Página, com o selo
+**Notícia real**, e também entra no ticker. Para o botão do GitHub funcionar, preencha `repositorio`
+em `src/config/redacao.ts`. Sem o GitHub, use **Baixar noticias.json** e substitua o arquivo no projeto.
+
+## Novas fotos da Naira
+
+Coloque as imagens em `src/assets/naira/`. Elas entram sozinhas no estúdio (uma por câmera, e cutucar a
+foto troca), no balão e no encerramento. Detalhes em `src/assets/naira/LEIA-ME.md`.
+
+## Músicas
+
+As composições ficam em `src/config/musicas.ts`, inclusive a **letra do Xote da Saída**, em notação simples
+(sílabas separadas por hífen + graus da escala). O sintetizador está em `src/lib/sintetizador.ts`.
+
 ## Simulando o grande momento (só em desenvolvimento)
 
 - Botão **DEV** no canto inferior direito: pula para qualquer fase, sábado, depois da saída, abre o encerramento etc.
@@ -54,8 +77,8 @@ O simulador **não entra no build de produção** (`import.meta.env.DEV` + impor
 ## Notas
 
 - Som desligado por padrão (botão no cabeçalho). A rádio só toca quando alguém aperta play.
-- O **Baião das 17h** é uma composição original sintetizada em tempo real (`src/lib/baiaoSintetizado.ts`):
-  zabumba, triângulo e sanfona em sol mixolídio. A melodia e os acordes ficam nas constantes `MELODIA` e `ACORDES`.
+- O **Baião das 17h** e o **Xote da Saída** são composições originais sintetizadas em tempo real:
+  zabumba, triângulo, sanfona e, no xote, uma voz sintetizada com karaokê na tela.
 - O favicon é desenhado ao vivo (`src/hooks/useFaviconAoVivo.ts`) e mostra o tempo restante; `public/favicon.svg` é só o fallback.
 - `prefers-reduced-motion` é respeitado (Motion `reducedMotion="user"` + CSS).
 - Progresso de conquistas, recorde do baião e explosões ficam no `localStorage` do navegador.
