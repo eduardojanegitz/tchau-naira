@@ -25,6 +25,12 @@ export const MANCHETES_GERAIS: Manchete[] = [
   { chapeu: 'Internacional', titulo: 'Agências do mundo todo acompanham a cobertura em tempo real', linhaFina: 'Fontes não confirmam quais agências, nem se isso é verdade.' },
   { chapeu: 'Saúde', titulo: 'Médicos recomendam pausas para olhar o contador', linhaFina: 'Recomendação foi feita por ninguém, mas soa plausível.' },
   { chapeu: 'Esportes', titulo: 'Recorde de cliques no balão é batido mais uma vez', linhaFina: 'Federação de Balões Corporativos pede moderação.' },
+  { chapeu: 'Confra', titulo: 'Naira é vista ensaiando passos country no corredor', linhaFina: 'Especialistas afirmam que, na verdade, era forró de chapéu.' },
+  { chapeu: 'Confra', titulo: 'Naira encomenda chapéu de couro direto de Piripiri para a festa', linhaFina: 'Entrega prevista para o dia 4. O chapéu já tem mais seguidores que o setor.' },
+  { chapeu: 'Pesquisa', titulo: '9 em cada 10 colegas apostam que a Naira vai puxar o arrasta-pé na confra', linhaFina: 'O décimo colega disse que ela vai puxar dois.' },
+  { chapeu: 'Gastronomia', titulo: 'Naira pergunta se o sorvete da confra tem sabor cuscuz', linhaFina: 'Fabricante estuda o pedido. Comitê considera a ideia "ousada, porém justa".' },
+  { chapeu: 'Moda', titulo: 'Consultoria de estilo confirma: bota country combina com sotaque piauiense', linhaFina: 'Laudo foi assinado pela própria Naira.' },
+  { chapeu: 'Bastidores', titulo: 'Naira nega que vá aprontar na confra; ninguém acredita', linhaFina: 'Nairômetro registrou pico de 98% logo após a declaração.' },
 ]
 
 /** Manchetes por fase do Nairômetro. */
@@ -83,6 +89,8 @@ export const PLANTOES: Manchete[] = [
   { chapeu: 'Plantão', titulo: 'Naira diz "oxente" em reunião; tradução simultânea é solicitada', linhaFina: 'Intérprete de piauiês chega em 20 minutos.' },
   { chapeu: 'Plantão', titulo: 'E-mail com "conforme alinhado" é enviado pela 9ª vez hoje', linhaFina: 'Nada foi alinhado.' },
   { chapeu: 'Plantão', titulo: 'Relógio da parede está 2 minutos adiantado, confirma perícia', linhaFina: 'O contador deste site, porém, segue impecável.' },
+  { chapeu: 'Plantão', titulo: 'Naira avistada experimentando bota country no horário de almoço', linhaFina: 'Contagem regressiva para a confra do dia 5 é oficialmente iniciada.' },
+  { chapeu: 'Plantão', titulo: 'Playlist da confra vazou: tem sertanejo, mas a Naira exige forró', linhaFina: 'Negociação segue tensa. Rádio Piripiri FM se oferece para mediar.' },
 ]
 
 /** Manchetes do modo ultra secreto. */
