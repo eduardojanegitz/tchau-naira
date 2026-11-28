@@ -8,7 +8,7 @@
  * Preencha `repositorio` quando o projeto estiver no GitHub, ex.: 'seu-usuario/tchau-naira'.
  */
 export const REDACAO = {
-  repositorio: '',
+  repositorio: 'eduardojanegitz/tchau-naira',
   branch: 'main',
   arquivo: 'src/config/noticias.json',
 }
