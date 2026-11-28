@@ -83,6 +83,8 @@ Laçômetro, locutor e kit da Naira, chapéu no logotipo e na vinheta. Data, hor
   `wrapped` no terminal). Os dados ficam só no navegador de cada pessoa (`src/lib/estatisticasPessoais.ts`).
 - **Regime Especial de Sexta-feira:** às sextas, das 15h até a saída, faixa própria, manchetes e atalho para o
   forró (`src/config/sextou.ts`).
+- **Quiz "Quem disse: Naira ou Comitê?":** no Laboratório. Para adicionar frases reais da Naira, inclua em
+  `FRASES_NAIRA` em `src/config/quiz.ts`. Trechos entre `[[ ]]` aparecem censurados (use marcadores `•`, não o palavrão).
 - **Previsão do tempo (Bloco 5,5):** mapa do setor com o "clima" de cada zona conforme o Nairômetro
   (`src/config/previsao.ts`).
 

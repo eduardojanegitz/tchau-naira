@@ -2,6 +2,7 @@ import { CabecalhoBloco } from '../ui/CabecalhoBloco'
 import { Balao } from './Balao'
 import { JogoBaiao } from './JogoBaiao'
 import { Radio } from './Radio'
+import { Quiz } from './Quiz'
 
 /** Bloco 02 — as três brincadeiras do site original, reinventadas. */
 export function Laboratorio() {
@@ -19,6 +20,9 @@ export function Laboratorio() {
         <Radio />
         <div className="md:col-span-2">
           <JogoBaiao />
+        </div>
+        <div className="md:col-span-2">
+          <Quiz />
         </div>
       </div>
     </section>

@@ -1,6 +1,7 @@
 import {
   CalendarX,
   DoorOpen,
+  MessageCircle,
   CloudSun,
   Gift,
   PartyPopper,
@@ -35,6 +36,7 @@ import {
 const ICONES: Record<string, LucideIcon> = {
   CalendarX,
   DoorOpen,
+  MessageCircle,
   CloudSun,
   Gift,
   PartyPopper,

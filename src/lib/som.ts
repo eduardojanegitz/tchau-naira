@@ -67,6 +67,10 @@ export const sons = {
       nota(880, i * 0.5 + 0.25, 0.24, 0.06, 'sawtooth')
     }
   },
+  /** O bipe da censura da TV. */
+  bip() {
+    nota(1000, 0, 0.55, 0.08, 'sine')
+  },
   carimbo() {
     nota(90, 0, 0.18, 0.25, 'sine')
   },

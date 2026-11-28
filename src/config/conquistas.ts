@@ -23,6 +23,7 @@ export type ConquistaId =
   | 'karaoke'
   | 'peao'
   | 'cacador'
+  | 'fluente'
   | 'sextou'
   | 'wrapped'
   | 'meteorologista'
@@ -48,6 +49,7 @@ export const CONQUISTAS: Conquista[] = [
   { id: 'forro', nome: 'Sintonizado na Piripiri FM', descricao: 'Ligou o forrozin da Naira.', dica: 'Tem rádio neste estúdio.', icone: 'Radio' },
   { id: 'dj', nome: 'Ouvido de Piripiri', descricao: 'Sintonizou o Baião das 17h, composto pela Central Técnica.', dica: 'O dial da rádio tem mais de uma estação.', icone: 'Music' },
   { id: 'karaoke', nome: 'Voz de Piripiri', descricao: 'Abriu o karaokê do Xote da Saída. Cantar junto é opcional (mas recomendado).', dica: 'Tem uma estação que vem com letra.', icone: 'Mic' },
+  { id: 'fluente', nome: 'Fluente em Naira', descricao: 'Gabaritou o quiz "Quem disse?". Merece um bombom.', dica: 'Saiba exatamente o que a Naira fala (e o que não fala).', icone: 'MessageCircle' },
   { id: 'cacador', nome: 'Caçador(a) de Naira', descricao: 'Encontrou a Naira escondida pela página 5 vezes.', dica: 'Ela gosta de se esconder nos cantinhos.', icone: 'Search', secreta: true },
   { id: 'sextou', nome: 'Regime especial', descricao: 'Estava aqui quando a sexta-feira entrou em regime especial.', dica: 'Sexta, depois das 15h, as regras mudam.', icone: 'PartyPopper', secreta: true },
   { id: 'wrapped', nome: 'Retrospectiva aprovada', descricao: 'Assistiu ao seu Naira Wrapped 2026 até o fim.', dica: 'Todo fim de ano tem retrospectiva.', icone: 'Gift' },
