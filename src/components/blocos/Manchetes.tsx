@@ -9,8 +9,21 @@ import { useRelogio } from '../../state/Relogio'
 import { sons } from '../../lib/som'
 import { CabecalhoBloco } from '../ui/CabecalhoBloco'
 import { Etiqueta } from '../ui/Etiqueta'
+import { Compartilhar } from '../ui/Compartilhar'
+import { gerarCartaoManchete, type DadosManchete } from '../../lib/cartao'
 
 type Item = { real: true; n: Noticia } | { real: false; m: Manchete }
+
+function dadosCartao(item: Item): DadosManchete {
+  return item.real
+    ? { chapeu: item.n.chapeu, titulo: item.n.titulo, linhaFina: item.n.linhaFina, real: true, data: formatarData(item.n.data) }
+    : { chapeu: item.m.chapeu, titulo: item.m.titulo, linhaFina: item.m.linhaFina }
+}
+
+function textoCompartilhar(item: Item) {
+  const titulo = item.real ? item.n.titulo : item.m.titulo
+  return `${titulo} — Naira News, ${location.host}`
+}
 
 /**
  * Bloco 01 — a primeira página do dia.
@@ -98,6 +111,7 @@ export function Manchetes() {
                 <RefreshCw className="h-4 w-4 transition-transform duration-500 group-hover:rotate-180" aria-hidden="true" />
                 Rodar nova edição
               </button>
+              <Compartilhar gerar={() => gerarCartaoManchete(dadosCartao(principal))} nomeArquivo="naira-news-manchete.png" texto={textoCompartilhar(principal)} />
             </div>
           </motion.article>
         </AnimatePresence>
@@ -114,10 +128,10 @@ export function Manchetes() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.08 * i }}
-                className="grid grid-cols-[2.2rem_1fr] gap-3 py-4"
+                className="grid grid-cols-[2.2rem_1fr_auto] gap-3 py-4"
               >
                 <span className="manchete numeros text-3xl text-[var(--texto-2)]">{i + 2}</span>
-                <div>
+                <div className="min-w-0">
                   <p className="rotulo flex flex-wrap items-center gap-2 text-[0.62rem] text-[var(--texto-2)]">
                     {item.real ? item.n.chapeu : item.m.chapeu}
                     {item.real && <Etiqueta tipo="noticia" />}
@@ -125,6 +139,13 @@ export function Manchetes() {
                   <p className="mt-1 font-serif text-lg font-medium leading-snug">{item.real ? item.n.titulo : item.m.titulo}</p>
                   {item.real && <p className="mt-0.5 text-xs text-[var(--texto-2)]">{formatarData(item.n.data)}</p>}
                 </div>
+                <Compartilhar
+                  compacto
+                  rotulo="Compartilhar esta manchete"
+                  gerar={() => gerarCartaoManchete(dadosCartao(item))}
+                  nomeArquivo="naira-news-manchete.png"
+                  texto={textoCompartilhar(item)}
+                />
               </motion.li>
             ))}
           </ol>
