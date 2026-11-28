@@ -75,6 +75,17 @@ Laçômetro, locutor e kit da Naira, chapéu no logotipo e na vinheta. Data, hor
 - No bloco de comunicados, o **Requerimento de saída antecipada** gera um ofício carimbado e compartilhável.
   Motivos, pareceres e justificativas ficam em `src/config/requerimentos.ts`.
 
+## Mais diversão
+
+- **Caça à Naira:** de tempos em tempos uma carinha da Naira se esconde num bloco da página; 5 avistamentos
+  desbloqueiam uma conquista. Ajustes em `src/components/overlays/CacaNaira.tsx`.
+- **Naira Wrapped 2026:** retrospectiva pessoal em formato de stories (bloco no fim da página ou comando
+  `wrapped` no terminal). Os dados ficam só no navegador de cada pessoa (`src/lib/estatisticasPessoais.ts`).
+- **Regime Especial de Sexta-feira:** às sextas, das 15h até a saída, faixa própria, manchetes e atalho para o
+  forró (`src/config/sextou.ts`).
+- **Previsão do tempo (Bloco 5,5):** mapa do setor com o "clima" de cada zona conforme o Nairômetro
+  (`src/config/previsao.ts`).
+
 ## Músicas
 
 As composições ficam em `src/config/musicas.ts`, inclusive a **letra do Xote da Saída**, em notação simples
