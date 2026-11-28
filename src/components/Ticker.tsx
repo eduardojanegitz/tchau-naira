@@ -3,6 +3,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { MANCHETES_GERAIS, MANCHETES_POR_FASE, MANCHETES_ULTRA } from '../config/manchetes'
 import { embaralhar } from '../lib/aleatorio'
 import { NOTICIAS } from '../lib/noticias'
+import { MANCHETES_SEXTOU } from '../config/sextou'
+import { useSextou } from './FaixaSextou'
 import { useEmissora } from '../state/Emissora'
 import { useRelogio } from '../state/Relogio'
 
@@ -18,15 +20,17 @@ export function Ticker() {
   const { fase } = useRelogio()
   const { modoUltra, emergenciaAtiva } = useEmissora()
   const reduzir = useReducedMotion()
+  const sextou = useSextou()
 
   const itens = useMemo(() => {
     if (emergenciaAtiva) return EMERGENCIA
     if (modoUltra) return MANCHETES_ULTRA.map((m) => m.titulo)
     const reais = NOTICIAS.slice(0, 5).map((n) => `Do setor: ${n.titulo}`)
-    return [...reais, ...embaralhar([...MANCHETES_POR_FASE[fase.id], ...MANCHETES_GERAIS]).map((m) => m.titulo)]
-  }, [fase.id, modoUltra, emergenciaAtiva])
+    const sexta = sextou ? MANCHETES_SEXTOU : []
+    return [...sexta, ...reais, ...embaralhar([...MANCHETES_POR_FASE[fase.id], ...MANCHETES_GERAIS]).map((m) => m.titulo)]
+  }, [fase.id, modoUltra, emergenciaAtiva, sextou])
 
-  const rotulo = emergenciaAtiva ? 'Alerta' : modoUltra ? 'Sigilo' : fase.id === 'folga' ? 'Reprise' : 'Urgente'
+  const rotulo = emergenciaAtiva ? 'Alerta' : modoUltra ? 'Sigilo' : sextou ? 'Sextou' : fase.id === 'folga' ? 'Reprise' : 'Urgente'
 
   return (
     <div

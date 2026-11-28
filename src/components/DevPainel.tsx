@@ -37,6 +37,15 @@ export default function DevPainel() {
     ['Almoço (12h30)', () => antesDaSaida(4.5 * 3600)],
     ['Depois da saída', () => antesDaSaida(-600)],
     ['Sábado', sabado],
+    [
+      'Sexta 15h30 (sextou)',
+      () => {
+        const d = new Date()
+        d.setDate(d.getDate() + ((5 - d.getDay() + 7) % 7))
+        d.setHours(15, 30, 0, 0)
+        simular(d)
+      },
+    ],
     ['Horário real', () => simular(null)],
     ['Abrir encerramento', abrirEncerramento],
     ['Modo ultra', ativarUltra],
