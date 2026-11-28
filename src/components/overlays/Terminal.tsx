@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import { CONQUISTAS } from '../../config/conquistas'
 import { COMANDO_DESCONHECIDO, COMANDOS, MENSAGEM_BOAS_VINDAS, type ContextoTerminal } from '../../config/terminal'
 import { chuvaDeCuscuz } from '../../lib/confete'
+import { abrirWrapped } from '../blocos/Wrapped'
 import { descreverRestante, horaDeSaida } from '../../lib/tempo'
 import { useEmissora } from '../../state/Emissora'
 import { useRelogio } from '../../state/Relogio'
@@ -118,6 +119,12 @@ export function Terminal() {
         break
       case 'confete':
         chuvaDeCuscuz()
+        break
+      case 'wrapped':
+        window.setTimeout(() => {
+          fecharTerminal()
+          abrirWrapped()
+        }, 900)
         break
       case 'encerramento':
         window.setTimeout(() => {

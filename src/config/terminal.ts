@@ -5,7 +5,7 @@
 import { sortear } from '../lib/aleatorio'
 import { CURIOSIDADES, PERFIL } from './originais'
 
-export type AcaoTerminal = 'emergencia' | 'ultra' | 'forro' | 'limpar' | 'sair' | 'confete' | 'encerramento'
+export type AcaoTerminal = 'emergencia' | 'ultra' | 'forro' | 'limpar' | 'sair' | 'confete' | 'encerramento' | 'wrapped'
 
 export interface ContextoTerminal {
   status: string
@@ -125,6 +125,10 @@ export const COMANDOS: Record<string, Comando> = {
   forro: {
     descricao: 'liga ou desliga a Rádio Piripiri FM',
     executar: () => ({ linhas: ['Sintonizando 17,00 FM...'], acao: 'forro' }),
+  },
+  wrapped: {
+    descricao: 'abre a sua retrospectiva 2026',
+    executar: () => ({ linhas: ['Compilando um ano inteiro de ansiedade...', 'Pronto.'], acao: 'wrapped' }),
   },
   conquistas: {
     descricao: 'mostra seu progresso',

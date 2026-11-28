@@ -317,6 +317,75 @@ export async function gerarCartaoOficio(o: DadosOficio): Promise<Blob> {
   return paraBlob(cv)
 }
 
+export interface DadosWrapped {
+  titulo: string
+  linhas: [string, string][] // [número, descrição]
+}
+
+/** Resumo do Naira Wrapped 2026. */
+export async function gerarCartaoWrapped(w: DadosWrapped): Promise<Blob> {
+  await prepararFontes()
+  const { cv, ctx } = novoCanvas()
+  const img = await carregarImagem(FOTO_PRINCIPAL)
+
+  ctx.fillStyle = C.sinal
+  ctx.fillRect(0, 0, L, A)
+  // listras diagonais de fundo
+  ctx.save()
+  ctx.globalAlpha = 0.08
+  ctx.fillStyle = '#000'
+  for (let x = -A; x < L; x += 90) {
+    ctx.beginPath()
+    ctx.moveTo(x, 0)
+    ctx.lineTo(x + 45, 0)
+    ctx.lineTo(x + 45 + A, A)
+    ctx.lineTo(x + A, A)
+    ctx.fill()
+  }
+  ctx.restore()
+
+  selo(ctx, 60, 60, 80, C.tinta)
+  ctx.fillStyle = '#FFFFFF'
+  ctx.font = `900 64px ${F.display}`
+  condensada(ctx)
+  ctx.textBaseline = 'middle'
+  ctx.fillText('NAIRA WRAPPED 2026', 165, 102)
+
+  if (img) fotoCircular(ctx, img, L - 170, 300, 110)
+
+  ctx.textBaseline = 'alphabetic'
+  ctx.fillStyle = C.tarja
+  ctx.font = `500 30px ${F.mono}`
+  normal(ctx)
+  ctx.fillText('SEU TÍTULO DE 2026', 60, 300)
+  ctx.fillStyle = '#FFFFFF'
+  ctx.font = `900 92px ${F.display}`
+  condensada(ctx)
+  let y = 400
+  for (const l of quebrar(ctx, w.titulo.toUpperCase(), 720)) {
+    ctx.fillText(l, 60, y)
+    y += 92
+  }
+
+  y = Math.max(y + 40, 640)
+  for (const [num, desc] of w.linhas.slice(0, 4)) {
+    ctx.fillStyle = C.tarja
+    ctx.font = `900 110px ${F.display}`
+    condensada(ctx)
+    ctx.fillText(num, 60, y)
+    const lw = ctx.measureText(num).width
+    normal(ctx)
+    ctx.fillStyle = '#FFFFFF'
+    ctx.font = `italic 400 36px ${F.serif}`
+    const linhasDesc = quebrar(ctx, desc, L - 120 - lw - 30)
+    linhasDesc.slice(0, 2).forEach((t, i) => ctx.fillText(t, 60 + lw + 30, y - 40 + i * 42))
+    y += 135
+  }
+
+  rodapeEmissora(ctx, 'Wrapped')
+  return paraBlob(cv)
+}
+
 /** Compartilha (celular: abre o WhatsApp e afins) ou baixa a imagem. */
 export async function compartilharImagem(blob: Blob, nomeArquivo: string, texto: string): Promise<'compartilhado' | 'baixado' | 'cancelado'> {
   const arquivo = new File([blob], nomeArquivo, { type: 'image/png' })
