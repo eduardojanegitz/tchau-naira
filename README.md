@@ -62,6 +62,19 @@ em `src/config/redacao.ts`. Sem o GitHub, use **Baixar noticias.json** e substit
 Coloque as imagens em `src/assets/naira/`. Elas entram sozinhas no estúdio (uma por câmera, e cutucar a
 foto troca), no balão e no encerramento. Detalhes em `src/assets/naira/LEIA-ME.md`.
 
+## Modo Rodeio (Confra Country)
+
+Até a manhã seguinte à confra, o site entra no clima country: faixa no topo, bloco especial com contagem,
+Laçômetro, locutor e kit da Naira, chapéu no logotipo e na vinheta. Data, horário e textos ficam em
+`src/config/confra.ts` (ajuste `inicio` com o horário real da festa). Depois de `fim`, tudo some sozinho.
+
+## Compartilhar e requerimentos
+
+- Cada manchete da Primeira Página tem um botão **Compartilhar** que gera uma imagem 1080×1350 no estilo da
+  emissora (no celular, abre direto o WhatsApp). O gerador fica em `src/lib/cartao.ts`.
+- No bloco de comunicados, o **Requerimento de saída antecipada** gera um ofício carimbado e compartilhável.
+  Motivos, pareceres e justificativas ficam em `src/config/requerimentos.ts`.
+
 ## Músicas
 
 As composições ficam em `src/config/musicas.ts`, inclusive a **letra do Xote da Saída**, em notação simples
