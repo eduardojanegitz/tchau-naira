@@ -34,7 +34,7 @@ export function Estatisticas() {
         numero="05"
         titulo="Números que ninguém pediu"
         chamada="Levantamento exclusivo do Instituto Datanaira. Metodologia: chute bem-intencionado. Margem de erro: sim."
-        aSeguir="A linha do tempo do dia"
+        aSeguir="Previsão do tempo de Piripiri"
       />
 
       <div className="grid gap-px overflow-hidden border-2 border-[var(--texto)] bg-[var(--texto)] md:grid-cols-6">

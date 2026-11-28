@@ -13,6 +13,10 @@ import { Manchetes } from './components/blocos/Manchetes'
 import { SalaDeCrise } from './components/blocos/SalaDeCrise'
 import { SaidaLimpa } from './components/blocos/SaidaLimpa'
 import { EspecialConfra, FaixaRodeio } from './components/blocos/EspecialConfra'
+import { FaixaSextou } from './components/FaixaSextou'
+import { Previsao } from './components/blocos/Previsao'
+import { Wrapped } from './components/blocos/Wrapped'
+import { CacaNaira } from './components/overlays/CacaNaira'
 import { useFaviconAoVivo } from './hooks/useFaviconAoVivo'
 import { Avisos } from './components/overlays/Avisos'
 import { ContagemFinal } from './components/overlays/ContagemFinal'
@@ -70,6 +74,7 @@ function Programacao() {
 
       <main id="conteudo">
         <FaixaRodeio />
+        <FaixaSextou />
         <AnimatePresence>{modoUltra && <Confidencial key="ultra" />}</AnimatePresence>
         <Estudio />
         <EspecialConfra />
@@ -78,14 +83,17 @@ function Programacao() {
         <SaidaLimpa />
         <Comunicados />
         <Estatisticas />
+        <Previsao />
         <LinhaDoTempo />
         <SalaDeCrise />
+        <Wrapped />
       </main>
       <Rodape />
 
       <Ticker />
       <Plantao pausado={vinheta || terminalAberto || encerramentoAberto || conquistasAbertas} />
       <Avisos />
+      <CacaNaira pausado={vinheta || terminalAberto || encerramentoAberto || modoUltra} />
       <ProtocoloEmergencia />
       <PainelConquistas aberto={conquistasAbertas} aoFechar={fecharConquistas} />
       <Terminal />
