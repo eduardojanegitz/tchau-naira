@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "id": "2026-11-27-confra-da-vitafor-tem-data-5-de-dezembro-com-tema-country",
+    "data": "2026-11-27",
+    "chapeu": "Confra",
+    "titulo": "Confra da Vitafor tem data: 5 de dezembro, com tema country",
+    "linhaFina": "Chapéu, bota e camisa xadrez confirmados. A pergunta que não quer calar: será que a Naira vai aprontar?",
+    "texto": "A confraternização de fim de ano da Vitafor acontece no dia 5 de dezembro, e o tema é country. O Nairômetro já registra oscilações fora do horário de expediente. Fontes próximas não confirmam se a correspondente vai de chapéu de couro de Piripiri ou de cowgirl completa — mas ninguém descarta um arrasta-pé no meio da pista.",
+    "autor": "Redação Naira News",
+    "destaque": true
+  },
+  {
+    "id": "2026-11-27-confirmado-vai-ter-sorvete-borelli-na-confra",
+    "data": "2026-11-27",
+    "chapeu": "Gastronomia",
+    "titulo": "Confirmado: vai ter sorvete Borelli na confra da Vitafor",
+    "linhaFina": "A Secretaria de Assuntos Alimentares classificou a informação como \"a melhor notícia do ano\".",
+    "autor": "Redação Naira News"
+  },
+  {
+    "id": "2026-11-27-elidia-esta-ousada-e-quer-o-giovanni-na-ti",
+    "data": "2026-11-27",
+    "chapeu": "Bastidores",
+    "titulo": "Elidia está ousada e quer o Giovanni na TI",
+    "linhaFina": "Movimentação estratégica agita o organograma. A TI ainda não foi consultada.",
+    "autor": "Redação Naira News"
+  }
+]
