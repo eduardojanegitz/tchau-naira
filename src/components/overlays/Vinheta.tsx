@@ -1,6 +1,8 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { useEffect, useState } from 'react'
-import { MENSAGENS_VINHETA } from '../../config/vinheta'
+import { MENSAGENS_VINHETA as MENSAGENS_BASE } from '../../config/vinheta'
+import { useConfra } from '../blocos/EspecialConfra'
+import { Chapeu } from '../ui/Chapeu'
 import { sons } from '../../lib/som'
 import { SeloNN } from '../ui/Logo'
 
@@ -12,6 +14,9 @@ const PASSO = 430
  */
 export function Vinheta({ aoTerminar }: { aoTerminar: () => void }) {
   const reduzir = useReducedMotion()
+  const rodeio = useConfra().ativo
+  // No Modo Rodeio, o locutor assume a última linha da checagem de sistemas.
+  const MENSAGENS_VINHETA = rodeio ? [...MENSAGENS_BASE.slice(0, -1), 'Segura, peão! Lá vem ela, direto de Piripiri!'] : MENSAGENS_BASE
   const [linhas, setLinhas] = useState(0)
   const [logo, setLogo] = useState(false)
 
@@ -80,11 +85,14 @@ export function Vinheta({ aoTerminar }: { aoTerminar: () => void }) {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: reduzir ? 0 : 0.5, type: 'spring', stiffness: 260, damping: 18 }}
           >
-            <SeloNN className="h-20 w-20 md:h-28 md:w-28" />
+            <span className="relative">
+              <SeloNN className="h-20 w-20 md:h-28 md:w-28" />
+              {rodeio && <Chapeu className="absolute -top-8 left-1/2 w-32 -translate-x-1/2 -rotate-12 md:-top-10 md:w-44" />}
+            </span>
             <p className="manchete text-[clamp(4rem,14vw,10rem)]">
               Naira <span className="text-[var(--color-sinal)]">News</span>
             </p>
-            <p className="rotulo text-white/60">Canal 17 · No ar</p>
+            <p className="rotulo text-white/60">{rodeio ? 'Canal 17 · Especial Confra Country' : 'Canal 17 · No ar'}</p>
           </motion.div>
         </div>
       )}

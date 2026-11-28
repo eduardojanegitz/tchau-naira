@@ -12,6 +12,7 @@ import { LinhaDoTempo } from './components/blocos/LinhaDoTempo'
 import { Manchetes } from './components/blocos/Manchetes'
 import { SalaDeCrise } from './components/blocos/SalaDeCrise'
 import { SaidaLimpa } from './components/blocos/SaidaLimpa'
+import { EspecialConfra, FaixaRodeio } from './components/blocos/EspecialConfra'
 import { useFaviconAoVivo } from './hooks/useFaviconAoVivo'
 import { Avisos } from './components/overlays/Avisos'
 import { ContagemFinal } from './components/overlays/ContagemFinal'
@@ -68,8 +69,10 @@ function Programacao() {
       <Cabecalho aoAbrirConquistas={abrirConquistas} />
 
       <main id="conteudo">
+        <FaixaRodeio />
         <AnimatePresence>{modoUltra && <Confidencial key="ultra" />}</AnimatePresence>
         <Estudio />
+        <EspecialConfra />
         <Manchetes />
         <Laboratorio />
         <SaidaLimpa />
