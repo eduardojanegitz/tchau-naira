@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/redacao", "destination": "/index.html" }]
+}

@@ -1,7 +1,8 @@
 /** Selo que deixa claro o que é dado real e o que é invenção. */
-export function Etiqueta({ tipo }: { tipo: 'real' | 'simulado' | 'ficcao' }) {
+export function Etiqueta({ tipo }: { tipo: 'real' | 'simulado' | 'ficcao' | 'noticia' }) {
   const mapa = {
     real: { texto: 'Dado real', cls: 'bg-[var(--texto)] text-[var(--fundo)]' },
+    noticia: { texto: 'Notícia real', cls: 'bg-[var(--destaque)] text-white' },
     simulado: { texto: 'Dado simulado', cls: 'border border-[var(--texto)] text-[var(--texto)]' },
     ficcao: { texto: 'Ficção', cls: 'border border-dashed border-[var(--texto-2)] text-[var(--texto-2)]' },
   }[tipo]

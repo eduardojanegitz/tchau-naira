@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useMemo, useState } from 'react'
 import { MANCHETES_GERAIS, MANCHETES_POR_FASE, MANCHETES_ULTRA } from '../config/manchetes'
 import { embaralhar } from '../lib/aleatorio'
+import { NOTICIAS } from '../lib/noticias'
 import { useEmissora } from '../state/Emissora'
 import { useRelogio } from '../state/Relogio'
 
@@ -21,7 +22,8 @@ export function Ticker() {
   const itens = useMemo(() => {
     if (emergenciaAtiva) return EMERGENCIA
     if (modoUltra) return MANCHETES_ULTRA.map((m) => m.titulo)
-    return embaralhar([...MANCHETES_POR_FASE[fase.id], ...MANCHETES_GERAIS]).map((m) => m.titulo)
+    const reais = NOTICIAS.slice(0, 5).map((n) => `Do setor: ${n.titulo}`)
+    return [...reais, ...embaralhar([...MANCHETES_POR_FASE[fase.id], ...MANCHETES_GERAIS]).map((m) => m.titulo)]
   }, [fase.id, modoUltra, emergenciaAtiva])
 
   const rotulo = emergenciaAtiva ? 'Alerta' : modoUltra ? 'Sigilo' : fase.id === 'folga' ? 'Reprise' : 'Urgente'
