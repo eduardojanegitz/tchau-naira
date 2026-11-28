@@ -6,6 +6,7 @@ import { sons } from '../../lib/som'
 import { useEmissora } from '../../state/Emissora'
 import { useRelogio } from '../../state/Relogio'
 import { CabecalhoBloco } from '../ui/CabecalhoBloco'
+import { Requerimento } from './Requerimento'
 
 /** Bloco 04 — Central de Comunicados Oficiais, com carimbo e tudo. */
 export function Comunicados() {
@@ -161,6 +162,8 @@ export function Comunicados() {
             </div>
           </div>
         </div>
+
+        <Requerimento />
       </div>
     </section>
   )
