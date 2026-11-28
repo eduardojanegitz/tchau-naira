@@ -1,6 +1,10 @@
 import {
   CalendarX,
   DoorOpen,
+  CloudSun,
+  Gift,
+  PartyPopper,
+  Search,
   FileText,
   Share2,
   Sparkles,
@@ -31,6 +35,10 @@ import {
 const ICONES: Record<string, LucideIcon> = {
   CalendarX,
   DoorOpen,
+  CloudSun,
+  Gift,
+  PartyPopper,
+  Search,
   FileText,
   Share2,
   Sparkles,

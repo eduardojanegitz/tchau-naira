@@ -22,6 +22,10 @@ export type ConquistaId =
   | 'dj'
   | 'karaoke'
   | 'peao'
+  | 'cacador'
+  | 'sextou'
+  | 'wrapped'
+  | 'meteorologista'
   | 'assessoria'
   | 'requerente'
   | 'milagre'
@@ -44,6 +48,10 @@ export const CONQUISTAS: Conquista[] = [
   { id: 'forro', nome: 'Sintonizado na Piripiri FM', descricao: 'Ligou o forrozin da Naira.', dica: 'Tem rádio neste estúdio.', icone: 'Radio' },
   { id: 'dj', nome: 'Ouvido de Piripiri', descricao: 'Sintonizou o Baião das 17h, composto pela Central Técnica.', dica: 'O dial da rádio tem mais de uma estação.', icone: 'Music' },
   { id: 'karaoke', nome: 'Voz de Piripiri', descricao: 'Abriu o karaokê do Xote da Saída. Cantar junto é opcional (mas recomendado).', dica: 'Tem uma estação que vem com letra.', icone: 'Mic' },
+  { id: 'cacador', nome: 'Caçador(a) de Naira', descricao: 'Encontrou a Naira escondida pela página 5 vezes.', dica: 'Ela gosta de se esconder nos cantinhos.', icone: 'Search', secreta: true },
+  { id: 'sextou', nome: 'Regime especial', descricao: 'Estava aqui quando a sexta-feira entrou em regime especial.', dica: 'Sexta, depois das 15h, as regras mudam.', icone: 'PartyPopper', secreta: true },
+  { id: 'wrapped', nome: 'Retrospectiva aprovada', descricao: 'Assistiu ao seu Naira Wrapped 2026 até o fim.', dica: 'Todo fim de ano tem retrospectiva.', icone: 'Gift' },
+  { id: 'meteorologista', nome: 'Meteorologista de Piripiri', descricao: 'Consultou a previsão do tempo do setor.', dica: 'Vai chover? A Naira sabe.', icone: 'CloudSun' },
   { id: 'peao', nome: 'Peão de Piripiri', descricao: 'Acompanhou a cobertura especial da Confra Country.', dica: 'Tem rodeio chegando.', icone: 'Star' },
   { id: 'assessoria', nome: 'Assessoria de imprensa', descricao: 'Gerou uma manchete para espalhar no grupo do setor.', dica: 'Notícia boa é notícia compartilhada.', icone: 'Share2' },
   { id: 'requerente', nome: 'Requerente oficial', descricao: 'Protocolou um pedido de saída antecipada no Comitê.', dica: 'Toda saída começa com um ofício.', icone: 'FileText' },
