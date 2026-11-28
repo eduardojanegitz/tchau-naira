@@ -1,10 +1,10 @@
 import { RotateCcw, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CREDITOS, ENCERRAMENTO } from '../../config/encerramento'
 import { CONQUISTAS } from '../../config/conquistas'
 import { COMUNICADOS } from '../../config/comunicados'
-import { MIDIA } from '../../config/originais'
+import { fotoAleatoria } from '../../lib/fotos'
 import { celebracao } from '../../lib/confete'
 import { sons } from '../../lib/som'
 import { descreverRestante } from '../../lib/tempo'
@@ -27,6 +27,7 @@ export function Encerramento() {
   const [etapa, setEtapa] = useState<Etapa>('plantao')
   const [rodada, setRodada] = useState(0)
   const fechar = useRef<HTMLButtonElement>(null)
+  const fotoCapa = useMemo(() => fotoAleatoria(), [rodada, encerramentoAberto]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const avancar = useCallback(() => {
     setEtapa((e) => ORDEM[Math.min(ORDEM.length - 1, ORDEM.indexOf(e) + 1)])
@@ -129,7 +130,7 @@ export function Encerramento() {
                       </motion.p>
                     </div>
                     <motion.figure initial={{ rotate: 6, y: 40, opacity: 0 }} animate={{ rotate: -2, y: 0, opacity: 1 }} transition={{ delay: 0.8, type: 'spring', stiffness: 120, damping: 14 }} className="mx-auto w-full max-w-xs bg-white p-3 pb-10 shadow-[10px_10px_0_#121110]">
-                      <img src={MIDIA.foto} alt="Naira" className="aspect-square w-full object-cover grayscale-[0.2]" />
+                      <img src={fotoCapa} alt="Naira" className="aspect-square w-full object-cover grayscale-[0.2]" />
                       <figcaption className="mt-2 text-center font-serif italic">A correspondente, a caminho de casa.</figcaption>
                     </motion.figure>
                   </div>

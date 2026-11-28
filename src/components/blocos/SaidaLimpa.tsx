@@ -13,7 +13,7 @@ import {
   RESULTADO,
   VIDAS_INICIAIS,
 } from '../../config/saidaLimpa'
-import { MIDIA } from '../../config/originais'
+import { FOTO_PRINCIPAL } from '../../lib/fotos'
 import { sortear } from '../../lib/aleatorio'
 import { soltarConfete } from '../../lib/confete'
 import { ler, gravar } from '../../lib/armazenamento'
@@ -354,7 +354,7 @@ export function SaidaLimpa() {
             >
               {comEscudo && <span className="pulso-anel absolute -inset-2 rounded-full border-4 border-[var(--color-tarja)]" />}
               <img
-                src={MIDIA.foto}
+                src={FOTO_PRINCIPAL}
                 alt=""
                 draggable={false}
                 className={`h-full w-full rounded-full object-cover ${comEscudo ? 'shadow-[0_0_0_4px_var(--color-tarja)]' : 'shadow-[0_0_0_3px_var(--color-tinta)]'}`}

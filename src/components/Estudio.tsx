@@ -2,7 +2,8 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { EXPEDIENTE, TEXTOS_ORIGINAIS } from '../config/expediente'
 import { MANCHETES_ALMOCO, MANCHETES_POR_FASE, MANCHETES_ULTRA } from '../config/manchetes'
-import { MIDIA, PERFIL } from '../config/originais'
+import { PERFIL } from '../config/originais'
+import { FOTOS, foto } from '../lib/fotos'
 import { sortear, sortearDiferente } from '../lib/aleatorio'
 import { descreverRestante, formatarHora, formatarRelogio, horaDeSaida, progressoDoExpediente } from '../lib/tempo'
 import { useEmissora } from '../state/Emissora'
@@ -212,9 +213,16 @@ function Correspondente() {
   }, [])
 
   const cam = CAMERAS[camera - 1]
+  // Cada câmera mostra uma foto do acervo; cutucar avança para a próxima.
+  const [deslocamentoFoto, setDeslocamentoFoto] = useState(0)
+  const fotoAtual = foto(camera - 1 + deslocamentoFoto)
 
   const cutucar = () => {
     toques.current += 1
+    if (FOTOS.length > 1) {
+      setDeslocamentoFoto((d) => d + 1)
+      setGlitch((g) => g + 1)
+    }
     if (toques.current % 3 === 0) {
       avisar(
         {
@@ -237,7 +245,7 @@ function Correspondente() {
       >
         <img
           key={glitch}
-          src={MIDIA.foto}
+          src={fotoAtual}
           alt=""
           className={`h-full w-full object-cover transition-[filter,transform] duration-700 ${glitch ? 'glitch' : ''}`}
           style={{ filter: cam.filtro, transform: `scale(${cam.escala})` }}

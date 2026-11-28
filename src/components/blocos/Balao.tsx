@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useRef, useState } from 'react'
 import { BALAO_ESTOUROU, MIDIA, REGRAS_BALAO } from '../../config/originais'
 import { sortear } from '../../lib/aleatorio'
+import { FOTO_PRINCIPAL, fotoAleatoria } from '../../lib/fotos'
 import { confeteDoElemento } from '../../lib/confete'
 import { tocarArquivo } from '../../lib/som'
 import { useEmissora } from '../../state/Emissora'
@@ -17,6 +18,7 @@ export function Balao() {
   const [tamanho, setTamanho] = useState(tamanhoInicial)
   const [visivel, setVisivel] = useState(true)
   const [mensagem, setMensagem] = useState('')
+  const [fotoBalao, setFotoBalao] = useState(FOTO_PRINCIPAL)
   const estourando = useRef(false)
   const area = useRef<HTMLDivElement>(null)
 
@@ -41,6 +43,7 @@ export function Balao() {
     desbloquear('balao')
     if (total >= 10) desbloquear('balao10')
     window.setTimeout(() => {
+      setFotoBalao((f) => fotoAleatoria(f)) // o próximo balão vem com outra foto do acervo
       setTamanho(tamanhoInicial)
       setVisivel(true)
       estourando.current = false
@@ -78,7 +81,7 @@ export function Balao() {
           {visivel && (
             <motion.img
               key="balao"
-              src={MIDIA.foto}
+              src={fotoBalao}
               alt="Naira-balão"
               draggable={false}
               className="relative aspect-square w-[72%] rounded-full object-cover shadow-[0_0_0_3px_var(--fundo),0_0_0_5px_var(--texto)]"
