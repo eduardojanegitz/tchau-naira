@@ -1,0 +1,309 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+/* ————————————————————————————————————————————————
+   NAIRA NEWS · Sistema visual
+   Papel de jornal + vermelho de sinal + amarelo de tarja.
+   ———————————————————————————————————————————————— */
+@theme {
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --font-serif: 'Newsreader Variable', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --color-papel: #f2eee6;
+  --color-papel-2: #e7e1d4;
+  --color-papel-3: #d9d1c0;
+  --color-tinta: #121110;
+  --color-tinta-2: #2a2826;
+  --color-grafite: #6b665d;
+  --color-sinal: #e3241b;
+  --color-sinal-escuro: #a3160f;
+  --color-tarja: #ffd21f;
+  --color-carimbo: #b3261e;
+  --color-caneta: #1f3a8a;
+
+  --color-fase-normal: #1f7a4d;
+  --color-fase-atencao: #c99400;
+  --color-fase-expectativa: #e2701b;
+  --color-fase-iminente: #d0461b;
+  --color-fase-cumprida: #1f3a8a;
+  --color-fase-folga: #6b665d;
+
+  --animate-pisca: pisca 1.2s steps(2, jump-none) infinite;
+}
+
+:root {
+  --fundo: var(--color-papel);
+  --fundo-2: var(--color-papel-2);
+  --texto: var(--color-tinta);
+  --texto-2: var(--color-grafite);
+  --linha: color-mix(in srgb, var(--color-tinta) 16%, transparent);
+  --destaque: var(--color-sinal);
+  color-scheme: light;
+}
+
+/* Modo ultra secreto: a emissora vira transmissão interceptada. */
+:root[data-modo='ultra'] {
+  --fundo: #0b0b0a;
+  --fundo-2: #161513;
+  --texto: #ece6d9;
+  --texto-2: #9a9387;
+  --linha: color-mix(in srgb, #ece6d9 16%, transparent);
+  --destaque: #ff3b30;
+  color-scheme: dark;
+}
+
+html {
+  background: var(--fundo);
+  color: var(--texto);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--fundo);
+  color: var(--texto);
+  overflow-x: hidden;
+  transition:
+    background-color 0.6s ease,
+    color 0.6s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-tarja);
+  color: var(--color-tinta);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-tarja);
+    outline-offset: 2px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/* Tipografia de impacto: Archivo condensada e pesada. */
+.manchete {
+  font-family: var(--font-sans);
+  font-stretch: 62%;
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.manchete-media {
+  font-family: var(--font-sans);
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.rotulo {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.numeros {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+.papel-textura {
+  background-image:
+    radial-gradient(color-mix(in srgb, var(--texto) 5%, transparent) 0.6px, transparent 0.7px);
+  background-size: 4px 4px;
+}
+
+.listras-perigo {
+  background: repeating-linear-gradient(-45deg, var(--color-tarja) 0 14px, var(--color-tinta) 14px 28px);
+}
+
+.linhas-varredura::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.18) 0 1px, transparent 1px 3px);
+  mix-blend-mode: multiply;
+}
+
+/* Ticker infinito */
+@keyframes rolar {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-faixa {
+  animation: rolar var(--duracao, 60s) linear infinite;
+}
+
+.ticker:hover .ticker-faixa {
+  animation-play-state: paused;
+}
+
+@keyframes pisca {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes pulso-anel {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.pulso-anel {
+  animation: pulso-anel 1.6s ease-out infinite;
+}
+
+@keyframes creditos {
+  from {
+    transform: translateY(100vh);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes equalizador {
+  0%,
+  100% {
+    transform: scaleY(0.2);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* Emergência: luz giratória e tremor. */
+@keyframes tremor {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  20% {
+    transform: translate(-3px, 1px) rotate(-0.25deg);
+  }
+  40% {
+    transform: translate(3px, -1px) rotate(0.25deg);
+  }
+  60% {
+    transform: translate(-2px, 2px) rotate(-0.15deg);
+  }
+  80% {
+    transform: translate(2px, -2px) rotate(0.15deg);
+  }
+}
+
+[data-emergencia='sim'] .tremer {
+  animation: tremor 0.35s linear infinite;
+}
+
+@keyframes sirene {
+  0%,
+  100% {
+    opacity: 0.05;
+  }
+  50% {
+    opacity: 0.32;
+  }
+}
+
+.sirene {
+  animation: sirene 0.9s ease-in-out infinite;
+}
+
+@keyframes glitch {
+  0% {
+    clip-path: inset(10% 0 80% 0);
+    transform: translate(-4px, 0);
+  }
+  25% {
+    clip-path: inset(60% 0 20% 0);
+    transform: translate(4px, 0);
+  }
+  50% {
+    clip-path: inset(30% 0 50% 0);
+    transform: translate(-2px, 0);
+  }
+  75% {
+    clip-path: inset(80% 0 5% 0);
+    transform: translate(3px, 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    transform: translate(0, 0);
+  }
+}
+
+.glitch {
+  animation: glitch 0.4s steps(4) 2;
+}
+
+.tarjado {
+  background: var(--texto);
+  color: transparent;
+  border-radius: 1px;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.tarjado:hover,
+.tarjado:focus-visible,
+.tarjado[data-revelado='sim'] {
+  background: color-mix(in srgb, var(--destaque) 25%, transparent);
+  color: var(--texto);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .ticker-faixa {
+    animation: none !important;
+  }
+}
