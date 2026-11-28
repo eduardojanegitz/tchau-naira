@@ -6,7 +6,7 @@
 export const CONFRA = {
   nome: 'Confra Country da Vitafor',
   /** Início da festa (horário local). */
-  inicio: '2026-12-05T19:00:00',
+  inicio: '2026-12-05T13:00:00',
   /** Até quando o modo rodeio fica ativo (manhã seguinte). */
   fim: '2026-12-06T06:00:00',
 }
