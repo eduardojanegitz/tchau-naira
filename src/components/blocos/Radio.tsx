@@ -2,7 +2,9 @@ import { Pause, Play } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { ANDAMENTO_EMERGENCIA, ANDAMENTO_POR_FASE, ESTACOES } from '../../config/radio'
-import { baiao17 } from '../../lib/baiaoSintetizado'
+import { XOTE_DA_SAIDA } from '../../config/musicas'
+import { baiao17, xoteDaSaida } from '../../lib/musicas'
+import { Karaoke } from './Karaoke'
 import { useEmissora } from '../../state/Emissora'
 import { useRelogio } from '../../state/Relogio'
 
@@ -18,17 +20,22 @@ export function Radio() {
   const atual = ESTACOES.find((e) => e.id === estacao)!
   const bpm = emergenciaAtiva ? ANDAMENTO_EMERGENCIA : ANDAMENTO_POR_FASE[fase.id]
   const [batida, setBatida] = useState(0)
-  const sintetizada = estacao === 'baiao17'
+  const sintetizada = estacao !== 'forrozin'
+  const bpmExibido = estacao === 'xote' ? XOTE_DA_SAIDA.bpm : bpm
 
   // O andamento do baião segue o Nairômetro (e dispara na emergência).
+  // O xote tem letra, então fica no andamento dele — ninguém canta a 168 BPM.
   useEffect(() => {
     baiao17.definirBpm(bpm)
   }, [bpm])
 
   useEffect(() => {
-    baiao17.aoBater = () => setBatida((b) => b + 1)
+    const bater = () => setBatida((b) => b + 1)
+    baiao17.aoBater = bater
+    xoteDaSaida.aoBater = bater
     return () => {
       baiao17.aoBater = undefined
+      xoteDaSaida.aoBater = undefined
     }
   }, [])
 
@@ -60,7 +67,7 @@ export function Radio() {
         </div>
 
         {/* seletor de estação */}
-        <div className="grid grid-cols-2 gap-1.5" role="radiogroup" aria-label="Estação">
+        <div className="grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="Estação">
           {ESTACOES.map((e) => (
             <button
               key={e.id}
@@ -84,7 +91,8 @@ export function Radio() {
             <p className="rotulo mt-1 text-[0.62rem] text-white/60">
               {sintetizada ? (
                 <>
-                  <span className="numeros text-[var(--color-tarja)]">{bpm} BPM</span> · ritmo {fase.tarja.toLowerCase()}
+                  <span className="numeros text-[var(--color-tarja)]">{bpmExibido} BPM</span> ·{' '}
+                  {estacao === 'xote' ? 'xote pé-de-serra' : `ritmo ${fase.tarja.toLowerCase()}`}
                 </>
               ) : (
                 'MHz · a frequência da saída'
@@ -99,7 +107,7 @@ export function Radio() {
                   className="h-full w-1 origin-bottom bg-[var(--color-tarja)]"
                   initial={{ scaleY: 0.25 + ((i * 53 + batida * 17) % 75) / 100 }}
                   animate={{ scaleY: 0.12 }}
-                  transition={{ duration: 60 / bpm, ease: 'easeOut' }}
+                  transition={{ duration: 60 / bpmExibido, ease: 'easeOut' }}
                 />
               ) : (
                 <span
@@ -114,6 +122,8 @@ export function Radio() {
             )}
           </div>
         </div>
+
+        {estacao === 'xote' && <Karaoke tocando={radioTocando} />}
 
         <div>
           <p className="rotulo text-[0.6rem] text-white/45">{atual.autoria}</p>
@@ -131,9 +141,7 @@ export function Radio() {
             ? radioTocando
               ? 'Parar forrozin da Naira'
               : 'Tocar forrozin da Naira'
-            : radioTocando
-              ? 'Parar o Baião das 17h'
-              : 'Tocar o Baião das 17h'}
+            : `${radioTocando ? 'Parar' : 'Tocar'} o ${atual.nome}`}
         </button>
       </div>
     </article>

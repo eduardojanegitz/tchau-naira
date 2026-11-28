@@ -1,60 +1,67 @@
 /**
- * "Baião das 17h" — composição original da Central Técnica, tocada ao vivo
- * pelo navegador (Web Audio), inspirada no forrozin da Naira.
+ * Sintetizador da Central Técnica: um trio pé-de-serra tocado ao vivo pelo
+ * navegador (Web Audio) — zabumba, triângulo, sanfona e, quando a música
+ * tem letra, uma "voz" sintetizada que canta a melodia sílaba por sílaba.
  *
- * Trio pé-de-serra sintetizado: zabumba, triângulo e sanfona (baixo, acordes
- * e melodia em sol mixolídio, o modo mais nordestino que existe).
- * O andamento pode mudar em tempo real — o site acelera conforme o Nairômetro.
+ * As músicas em si (acordes, melodia, letra) ficam em src/config/musicas.ts.
  */
 
-const PASSOS_POR_COMPASSO = 8 // 2/4 em semicolcheias
-const COMPASSOS = 8
-const TOTAL = PASSOS_POR_COMPASSO * COMPASSOS
+export type Ritmo = 'baiao' | 'xote'
 
-// Acordes por compasso (tônica MIDI + tipo)
-const ACORDES: { raiz: number; notas: number[] }[] = [
-  { raiz: 43, notas: [67, 71, 74] }, // G
-  { raiz: 43, notas: [67, 71, 74] }, // G
-  { raiz: 41, notas: [65, 69, 72] }, // F
-  { raiz: 43, notas: [67, 71, 74] }, // G
-  { raiz: 36, notas: [64, 67, 72] }, // C
-  { raiz: 43, notas: [67, 71, 74] }, // G
-  { raiz: 41, notas: [65, 69, 72] }, // F
-  { raiz: 43, notas: [67, 71, 74] }, // G
-]
+export interface Acorde {
+  raiz: number // nota MIDI do baixo
+  notas: number[] // tríade da sanfona
+}
 
-// Melodia: [compasso, passo, nota MIDI, duração em passos]
-const MELODIA: [number, number, number, number][] = [
-  [0, 0, 74, 2], [0, 2, 71, 1], [0, 3, 74, 2], [0, 5, 71, 1], [0, 6, 67, 2],
-  [1, 0, 69, 1], [1, 1, 71, 1], [1, 2, 72, 1], [1, 3, 74, 3], [1, 6, 77, 1], [1, 7, 76, 1],
-  [2, 0, 77, 2], [2, 2, 76, 1], [2, 3, 74, 2], [2, 5, 72, 1], [2, 6, 69, 2],
-  [3, 0, 71, 2], [3, 2, 69, 1], [3, 3, 67, 5],
-  [4, 0, 76, 2], [4, 2, 74, 1], [4, 3, 76, 2], [4, 5, 79, 1], [4, 6, 76, 2],
-  [5, 0, 74, 2], [5, 2, 71, 1], [5, 3, 74, 2], [5, 5, 71, 1], [5, 6, 67, 2],
-  [6, 0, 77, 1], [6, 1, 77, 1], [6, 2, 76, 1], [6, 3, 74, 2], [6, 5, 72, 1], [6, 6, 69, 2],
-  [7, 0, 67, 1], [7, 1, 69, 1], [7, 2, 71, 1], [7, 3, 74, 2], [7, 5, 67, 3],
-]
+export interface NotaMusica {
+  passo: number // semicolcheia absoluta dentro da música
+  midi: number
+  dur: number // em semicolcheias
+  voz?: boolean // cantada (true) ou tocada pela sanfona
+}
 
-const ZABUMBA_GRAVE = [0, 3]
-const ZABUMBA_BACALHAU = [2, 4, 6]
-const TRIANGULO_ABERTO = [2, 6]
+export interface Musica {
+  id: string
+  ritmo: Ritmo
+  bpm: number
+  /** Um acorde por compasso de 2/4 (8 semicolcheias). */
+  acordes: Acorde[]
+  melodia: NotaMusica[]
+}
+
+export const PASSOS_POR_COMPASSO = 8
+
+const PADROES: Record<Ritmo, { grave: number[]; bacalhau: number[]; trianguloAberto: number[]; balanco: number }> = {
+  baiao: { grave: [0, 3], bacalhau: [2, 4, 6], trianguloAberto: [2, 6], balanco: 0 },
+  xote: { grave: [0, 3, 4], bacalhau: [2, 6], trianguloAberto: [4], balanco: 0.22 },
+}
 
 const midiParaHz = (n: number) => 440 * Math.pow(2, (n - 69) / 12)
 
-export class BaiaoSintetizado {
+export class Sintetizador {
   private ctx: AudioContext | null = null
   private saida: GainNode | null = null
   private ruido: AudioBuffer | null = null
   private timer: number | undefined
   private passo = 0
   private proximoTempo = 0
-  private bpm = 116
+  private bpm: number
   tocando = false
   /** Chamado a cada semínima (para animações). */
   aoBater?: () => void
+  /** Chamado a cada semicolcheia, no tempo do áudio (para o karaokê). */
+  aoPasso?: (passo: number) => void
+
+  constructor(private musica: Musica) {
+    this.bpm = musica.bpm
+  }
+
+  get total() {
+    return this.musica.acordes.length * PASSOS_POR_COMPASSO
+  }
 
   definirBpm(bpm: number) {
-    this.bpm = Math.max(80, Math.min(170, bpm))
+    this.bpm = Math.max(70, Math.min(170, bpm))
   }
 
   async tocar() {
@@ -67,7 +74,6 @@ export class BaiaoSintetizado {
       comp.threshold.value = -18
       comp.ratio.value = 4
       this.saida = c.createGain()
-      this.saida.gain.value = 0.5
       this.saida.connect(comp).connect(c.destination)
       this.ruido = c.createBuffer(1, c.sampleRate, c.sampleRate)
       const d = this.ruido.getChannelData(0)
@@ -85,8 +91,7 @@ export class BaiaoSintetizado {
     if (!this.tocando || !this.ctx || !this.saida) return
     this.tocando = false
     clearInterval(this.timer)
-    const t = this.ctx.currentTime
-    this.saida.gain.setTargetAtTime(0, t, 0.08)
+    this.saida.gain.setTargetAtTime(0, this.ctx.currentTime, 0.08)
   }
 
   private agendar() {
@@ -94,38 +99,39 @@ export class BaiaoSintetizado {
     while (this.proximoTempo < c.currentTime + 0.12) {
       this.tocarPasso(this.passo, this.proximoTempo)
       this.proximoTempo += 60 / this.bpm / 4
-      this.passo = (this.passo + 1) % TOTAL
+      this.passo = (this.passo + 1) % this.total
     }
   }
 
-  private tocarPasso(p: number, t: number) {
+  private avisar(t: number, fn: () => void) {
+    window.setTimeout(fn, Math.max(0, (t - this.ctx!.currentTime) * 1000))
+  }
+
+  private tocarPasso(p: number, t0: number) {
+    const m = this.musica
+    const padrao = PADROES[m.ritmo]
     const compasso = Math.floor(p / PASSOS_POR_COMPASSO)
     const noCompasso = p % PASSOS_POR_COMPASSO
     const semi = 60 / this.bpm / 4
-    const acorde = ACORDES[compasso]
+    // balanço do xote: as semicolcheias "fracas" chegam um pouquinho atrasadas
+    const t = t0 + (noCompasso % 2 === 1 ? semi * padrao.balanco : 0)
+    const acorde = m.acordes[compasso]
 
-    if (noCompasso % 4 === 0 && this.aoBater) {
-      const atraso = Math.max(0, (t - this.ctx!.currentTime) * 1000)
-      window.setTimeout(() => this.aoBater?.(), atraso)
-    }
+    if (this.aoPasso) this.avisar(t, () => this.aoPasso?.(p))
+    if (noCompasso % 4 === 0 && this.aoBater) this.avisar(t, () => this.aoBater?.())
 
-    // Zabumba
-    if (ZABUMBA_GRAVE.includes(noCompasso)) this.zabumba(t, noCompasso === 0 ? 1 : 0.75)
-    if (ZABUMBA_BACALHAU.includes(noCompasso)) this.bacalhau(t)
+    if (padrao.grave.includes(noCompasso)) this.zabumba(t, noCompasso === 0 ? 1 : 0.7)
+    if (padrao.bacalhau.includes(noCompasso)) this.bacalhau(t)
+    this.triangulo(t, padrao.trianguloAberto.includes(noCompasso), noCompasso % 2 === 0 ? 0.11 : 0.06)
 
-    // Triângulo: toda semicolcheia, aberto nos contratempos
-    this.triangulo(t, TRIANGULO_ABERTO.includes(noCompasso), noCompasso % 2 === 0 ? 0.11 : 0.06)
-
-    // Baixo da sanfona: tônica e quinta
     if (noCompasso === 0) this.baixo(midiParaHz(acorde.raiz), t, semi * 3)
     if (noCompasso === 4) this.baixo(midiParaHz(acorde.raiz + 7), t, semi * 3)
+    if (noCompasso === 2 || noCompasso === 6) acorde.notas.forEach((n) => this.sanfona(midiParaHz(n), t, semi * 1.2, 0.03))
 
-    // Acordes curtinhos no contratempo
-    if (noCompasso === 2 || noCompasso === 6) acorde.notas.forEach((n) => this.sanfona(midiParaHz(n), t, semi * 1.2, 0.035))
-
-    // Melodia
-    for (const [m, s, nota, dur] of MELODIA) {
-      if (m === compasso && s === noCompasso) this.sanfona(midiParaHz(nota), t, semi * dur * 0.95, 0.09, true)
+    for (const n of m.melodia) {
+      if (n.passo !== p) continue
+      if (n.voz) this.voz(midiParaHz(n.midi), t, semi * n.dur * 0.92)
+      else this.sanfona(midiParaHz(n.midi), t, semi * n.dur * 0.95, 0.09, true)
     }
   }
 
@@ -225,6 +231,63 @@ export class BaiaoSintetizado {
     vibrato.start(t)
     vibrato.stop(t + dur + 0.08)
   }
-}
 
-export const baiao17 = new BaiaoSintetizado()
+  /**
+   * "Voz": fonte rica em harmônicos passando por filtros de formante da
+   * vogal "a" (≈ 800 Hz e 1200 Hz), com vibrato que entra depois do ataque.
+   * Não pronuncia palavras — por isso a letra aparece em karaokê na tela.
+   */
+  private voz(freq: number, t: number, dur: number) {
+    const c = this.ctx!
+    const g = c.createGain()
+    const vol = 0.16
+    g.gain.setValueAtTime(0.0001, t)
+    g.gain.linearRampToValueAtTime(vol, t + 0.04)
+    g.gain.setValueAtTime(vol * 0.9, t + Math.max(0.05, dur - 0.06))
+    g.gain.exponentialRampToValueAtTime(0.0005, t + dur + 0.08)
+    g.connect(this.saida!)
+
+    // vibrato que cresce depois do ataque
+    const vibrato = c.createOscillator()
+    const prof = c.createGain()
+    vibrato.frequency.value = 5.2
+    prof.gain.setValueAtTime(0, t)
+    prof.gain.linearRampToValueAtTime(freq * 0.012, t + Math.min(0.35, dur))
+    vibrato.connect(prof)
+    vibrato.start(t)
+    vibrato.stop(t + dur + 0.1)
+
+    // duas "pregas vocais" levemente desafinadas
+    const fontes = [-5, 5].map((cents) => {
+      const o = c.createOscillator()
+      o.type = 'sawtooth'
+      o.frequency.setValueAtTime(freq * 0.97, t)
+      o.frequency.linearRampToValueAtTime(freq, t + 0.05) // pequena "chegada" na nota
+      o.detune.value = cents
+      prof.connect(o.frequency)
+      o.start(t)
+      o.stop(t + dur + 0.1)
+      return o
+    })
+
+    // formantes da vogal "a"
+    const corpo = c.createBiquadFilter()
+    corpo.type = 'lowpass'
+    corpo.frequency.value = 3400
+    corpo.connect(g)
+    ;[
+      [800, 6, 1],
+      [1200, 8, 0.6],
+      [2600, 10, 0.25],
+    ].forEach(([f, q, ganho]) => {
+      const bp = c.createBiquadFilter()
+      bp.type = 'bandpass'
+      bp.frequency.value = f
+      bp.Q.value = q
+      const gg = c.createGain()
+      gg.gain.value = ganho * 3
+      bp.connect(gg).connect(corpo)
+      fontes.forEach((o) => o.connect(bp))
+    })
+  }
+}

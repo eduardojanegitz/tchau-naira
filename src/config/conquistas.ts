@@ -20,6 +20,7 @@ export type ConquistaId =
   | 'comunicados'
   | 'camera'
   | 'dj'
+  | 'karaoke'
   | 'saidaLimpa'
   | 'horaExtraJogo'
 
@@ -38,6 +39,7 @@ export const CONQUISTAS: Conquista[] = [
   { id: 'balao10', nome: 'Engenharia de balões', descricao: 'Estourou 10 balões. A Federação foi notificada.', dica: 'Persistência pneumática.', icone: 'Wind' },
   { id: 'forro', nome: 'Sintonizado na Piripiri FM', descricao: 'Ligou o forrozin da Naira.', dica: 'Tem rádio neste estúdio.', icone: 'Radio' },
   { id: 'dj', nome: 'Ouvido de Piripiri', descricao: 'Sintonizou o Baião das 17h, composto pela Central Técnica.', dica: 'O dial da rádio tem mais de uma estação.', icone: 'Music' },
+  { id: 'karaoke', nome: 'Voz de Piripiri', descricao: 'Abriu o karaokê do Xote da Saída. Cantar junto é opcional (mas recomendado).', dica: 'Tem uma estação que vem com letra.', icone: 'Mic' },
   { id: 'saidaLimpa', nome: 'Saída limpa', descricao: 'Levou a Naira até a porta às 17h sem cair em nenhuma reunião.', dica: 'Nenhuma reunião, nenhum "só um minutinho".', icone: 'DoorOpen' },
   { id: 'horaExtraJogo', nome: 'Presa na reunião', descricao: 'Deixou a Naira ser capturada por uma reunião de última hora.', dica: 'Às vezes o calendário vence.', icone: 'CalendarX', secreta: true },
   { id: 'baiao', nome: 'Interceptador de baião', descricao: 'Fez 5 pontos no treinamento de interceptação.', dica: 'Mais rápido que forró no terreiro.', icone: 'Target' },

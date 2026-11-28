@@ -1,6 +1,6 @@
 import type { FaseId } from './fases'
 
-export type EstacaoId = 'forrozin' | 'baiao17'
+export type EstacaoId = 'forrozin' | 'baiao17' | 'xote'
 
 export interface Estacao {
   id: EstacaoId
@@ -29,6 +29,14 @@ export const ESTACOES: Estacao[] = [
     autoria: 'Composição original da Central Técnica · tocada ao vivo pelo seu navegador',
     descricao:
       'Zabumba, triângulo e sanfona sintetizados em tempo real. O andamento acompanha o Nairômetro: quanto mais perto da saída, mais acelerado o forró.',
+  },
+  {
+    id: 'xote',
+    frequencia: '17,17',
+    dial: 88,
+    nome: 'Xote da Saída',
+    autoria: 'Composição original com letra · voz sintetizada · karaokê ao vivo',
+    descricao: 'A voz da Central Técnica canta a melodia; a letra aparece na tela no ritmo certo. O setor inteiro está convidado a cantar junto.',
   },
 ]
 

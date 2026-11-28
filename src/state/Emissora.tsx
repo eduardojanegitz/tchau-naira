@@ -13,7 +13,7 @@ import { DURACAO_ULTRA_MS } from '../config/ultraSecreto'
 import { MIDIA } from '../config/originais'
 import { ler, gravar } from '../lib/armazenamento'
 import { definirSomLigado, sons } from '../lib/som'
-import { baiao17 } from '../lib/baiaoSintetizado'
+import { baiao17, xoteDaSaida } from '../lib/musicas'
 import type { EstacaoId } from '../config/radio'
 
 /**
@@ -179,6 +179,7 @@ export function EmissoraProvider({ children }: { children: ReactNode }) {
       radio.current.currentTime = 0
     }
     baiao17.parar()
+    xoteDaSaida.parar()
     setRadioTocando(false)
   }, [])
 
@@ -196,11 +197,12 @@ export function EmissoraProvider({ children }: { children: ReactNode }) {
         )
         desbloquear('forro')
       } else {
-        void baiao17.tocar().then(
+        const sintetizador = id === 'xote' ? xoteDaSaida : baiao17
+        void sintetizador.tocar().then(
           () => setRadioTocando(true),
           () => setRadioTocando(false),
         )
-        desbloquear('dj')
+        desbloquear(id === 'xote' ? 'karaoke' : 'dj')
       }
     },
     [pararTudo, desbloquear],

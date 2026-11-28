@@ -1,6 +1,7 @@
 import {
   CalendarX,
   DoorOpen,
+  Mic,
   Music,
   CircleDot,
   Flag,
@@ -26,6 +27,7 @@ import {
 const ICONES: Record<string, LucideIcon> = {
   CalendarX,
   DoorOpen,
+  Mic,
   Music,
   CircleDot,
   Flag,
