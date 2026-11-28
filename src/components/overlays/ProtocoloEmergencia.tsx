@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { DESFECHO_EMERGENCIA, MANUTENCAO_BOTAO_MS, PROTOCOLO_EMERGENCIA } from '../../config/emergencia'
 import { sons } from '../../lib/som'
+import { somar } from '../../lib/estatisticasPessoais'
 import { useEmissora } from '../../state/Emissora'
 
 /**
@@ -44,6 +45,7 @@ export function ProtocoloEmergencia() {
     }
     const contagem = p.emergencias + 1
     registrar(() => ({ emergencias: contagem }))
+    somar('emergencias')
     desbloquear('emergencia')
     setDesfecho(null)
     setEtapa(0)

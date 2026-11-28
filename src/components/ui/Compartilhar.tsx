@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import type { ConquistaId } from '../../config/conquistas'
 import { baixarImagem, compartilharImagem } from '../../lib/cartao'
+import { somar } from '../../lib/estatisticasPessoais'
 import { useEmissora } from '../../state/Emissora'
 
 interface Props {
@@ -58,6 +59,7 @@ export function Compartilhar({ gerar, nomeArquivo, texto, rotulo = 'Compartilhar
     const r = await compartilharImagem(previa.blob, nomeArquivo, texto)
     if (r !== 'cancelado') {
       desbloquear(conquista)
+      somar('compartilhamentos')
       if (r === 'baixado') avisar({ tipo: 'nota', chapeu: 'Assessoria de imprensa', titulo: 'Imagem baixada. Agora é só mandar no grupo.' }, 3500)
     }
   }
@@ -66,6 +68,7 @@ export function Compartilhar({ gerar, nomeArquivo, texto, rotulo = 'Compartilhar
     if (!previa) return
     baixarImagem(previa.blob, nomeArquivo)
     desbloquear(conquista)
+    somar('compartilhamentos')
   }
 
   return (

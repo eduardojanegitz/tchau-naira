@@ -1,9 +1,11 @@
 import { useEffect, useRef } from 'react'
 import { formatarRelogio, partesDoTempo } from '../lib/tempo'
 import { useEmissora } from '../state/Emissora'
+import { atualizarEstatisticas, registrarVisita } from '../lib/estatisticasPessoais'
 import { useRelogio } from '../state/Relogio'
 
 const FISCAL_MS = 5 * 60_000
+let visitaRegistrada = false // evita contar duas vezes no StrictMode
 
 /**
  * Comportamentos ligados ao relógio:
@@ -34,6 +36,18 @@ export function useCobertura() {
   useEffect(() => {
     desbloquear('audiencia')
   }, [desbloquear])
+
+  // Estatísticas pessoais (Naira Wrapped): uma visita por carregamento + tempo assistindo.
+  useEffect(() => {
+    if (!visitaRegistrada) {
+      visitaRegistrada = true
+      registrarVisita()
+    }
+    const t = window.setInterval(() => {
+      if (document.visibilityState === 'visible') atualizarEstatisticas((e) => ({ segundosAssistindo: e.segundosAssistindo + 10 }))
+    }, 10_000)
+    return () => clearInterval(t)
+  }, [])
 
   useEffect(() => {
     if (situacao.tipo === 'fimDeSemana') desbloquear('procrastinacao')

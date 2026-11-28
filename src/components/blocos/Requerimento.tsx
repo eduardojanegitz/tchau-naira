@@ -5,6 +5,7 @@ import { HORARIOS, MOTIVOS, PARECERES, RESPOSTAS_POR_MOTIVO, type ParecerId } fr
 import { sortear } from '../../lib/aleatorio'
 import { gerarCartaoOficio } from '../../lib/cartao'
 import { sons } from '../../lib/som'
+import { somar } from '../../lib/estatisticasPessoais'
 import { useEmissora } from '../../state/Emissora'
 import { useRelogio } from '../../state/Relogio'
 import { Compartilhar } from '../ui/Compartilhar'
@@ -75,6 +76,7 @@ export function Requerimento() {
       })
       setAnalisando(false)
       desbloquear('requerente')
+      somar('requerimentos')
       if (d.parecer === 'deferido') desbloquear('milagre')
       window.setTimeout(() => sons.carimbo(), 650)
     }, 1900)
